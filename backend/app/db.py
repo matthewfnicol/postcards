@@ -52,7 +52,7 @@ def init_db() -> None:
     Base.metadata.create_all(bind=engine)
 
 def get_db() -> Generator[Session, None, None]:
-    db = SessionLocal()
+    db = SessionLocal() # Created at start of HTTP request shared across all dependencies in the request.
     try:
         yield db
     finally:
